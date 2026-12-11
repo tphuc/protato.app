@@ -61,50 +61,35 @@ const featuredGuides = [
 
 export default function Guides() {
     return (
-        <section className="bg-background py-24">
-            <div className="mx-auto max-w-5xl px-6">
-                <div className="max-w-2xl mb-16">
-                    <p className="text-sm font-medium text-muted-foreground tracking-widest uppercase mb-4">
-                        Guides
-                    </p>
-                    <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">
-                        Step-by-step walkthroughs
-                    </h2>
-                    <p className="mt-4 text-lg text-muted-foreground max-w-lg">
-                        From your first mockup to launch-ready assets — follow along with your Protato project open.
-                    </p>
-                </div>
+        <section className="mx-auto max-w-[1120px] px-6">
+            <h2 className="text-[clamp(2rem,4vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.03em]">
+                Guides
+            </h2>
+            <p className="mt-4 max-w-[36rem] text-lg leading-relaxed text-[#a1a1aa]">
+                Walk through a project with Protato open, from the first device to a still or a short film.
+            </p>
 
-                <div className="grid gap-x-6 gap-y-6 md:grid-cols-2">
-                    {featuredGuides.map((guide) => (
-                        <Link
-                            key={guide.href}
-                            href={guide.href}
-                            className="group block rounded-3xl bg-secondary p-6 hover:bg-secondary/80 transition-colors"
-                        >
-                            <p className="text-xs font-medium text-muted-foreground tracking-widest uppercase mb-3">
-                                {guide.category}
-                            </p>
-                            <h3 className="text-lg font-semibold tracking-tight group-hover:text-foreground transition-colors">
-                                {guide.title}
-                            </h3>
-                            <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-                                {guide.description}
-                            </p>
-                        </Link>
-                    ))}
-                </div>
-
-                <div className="mt-16 text-center">
+            <div className="mt-8 grid border-t border-white/8 md:grid-cols-2 md:gap-x-16">
+                {featuredGuides.map((guide) => (
                     <Link
-                        href="/guides"
-                        className="inline-flex items-center gap-2 text-lg font-medium text-blue-500 hover:text-blue-600 transition-colors"
+                        key={guide.href}
+                        href={guide.href}
+                        className="block border-b border-white/8 py-6"
                     >
-                        Browse all 10 guides
-                        <span className="text-sm" aria-hidden="true">→</span>
+                        <p className="text-sm text-[#71717a]">{guide.category}</p>
+                        <h3 className="mt-2 text-lg font-medium">{guide.title}</h3>
+                        <p className="mt-2 max-w-[42ch] text-sm leading-relaxed text-[#a1a1aa]">
+                            {guide.description}
+                        </p>
                     </Link>
-                </div>
+                ))}
             </div>
+
+            <p className="mt-8">
+                <Link href="/guides" className="text-sm text-[#a1a1aa] hover:text-[#f4f4f5]">
+                    All guides
+                </Link>
+            </p>
         </section>
     )
 }

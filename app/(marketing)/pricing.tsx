@@ -1,137 +1,142 @@
-import { cn } from "@/lib/utils"
-
-
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
-import Link from "next/link"
 import { iosAppId, macAppId } from "../config"
+
+const macUrl = `https://apps.apple.com/app/protato-3d-mockup-generator/id${macAppId}`
+const iosUrl = `https://apps.apple.com/app/protato-3d-mockup-generator/id${iosAppId}`
+
+const plans = [
+  {
+    value: "monthly",
+    label: "Monthly",
+    price: "$4.99",
+    period: "/ month",
+    note: "No export limit. Cancel any time in your App Store settings.",
+  },
+  {
+    value: "annual",
+    label: "Yearly",
+    price: "$29.99",
+    period: "/ year",
+    note: "About $2.49 a month. Best value for ongoing launches.",
+  },
+  {
+    value: "lifetime",
+    label: "Lifetime",
+    price: "$49.99",
+    period: "once",
+    note: "Pay once. Updates included. Best for indie developers.",
+  },
+]
 
 export default function PricingCard() {
   return (
-    <div id='pricing'>
-     
-      <section className="w-full flex flex-col items-center gap-10 justify-center py-20 px-2 ">
-      <h2 className="relative mx-auto max-w-2xl text-center py-[5%] text-4xl md:text-6xl font-bold tracking-tight leading-tight">
-        Start free. Upgrade when you need more.
+    <section id="pricing" className="mx-auto mt-32 max-w-[1120px] scroll-mt-24 px-6 md:mt-40">
+      <h2 className="text-[clamp(2rem,4vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.03em]">
+        Pricing
       </h2>
-        <div className="w-full max-w-4xl rounded-4xl bg-gradient-to-b from-orange-400/80 to-orange-400 text-primary-foreground px-10 py-16 md:px-16 md:py-20 ">
+      <p className="mt-4 max-w-[36rem] text-lg leading-relaxed text-[#a1a1aa]">
+        Try the whole studio free. Protato Pro removes the export limit, on iPhone and Mac.
+      </p>
 
-          {/* Title */}
-          <h2 className="text-center text-4xl md:text-5xl font-semibold tracking-tight">
-            Pricing & Plans
-          </h2>
-
-          <p className="mt-4 text-center text-primary-foreground/80 text-lg max-w-xl mx-auto">
-            Subscription or lifetime purchase. For you on all your devices.
+      <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <div className="flex flex-col rounded-3xl border border-white/10 bg-[#0d0e10] p-8 md:p-10">
+          <h3 className="text-sm font-medium uppercase tracking-[0.14em] text-[#a1a1aa]">Free</h3>
+          <p className="mt-6 text-5xl font-medium tracking-[-0.03em]">
+            $0
+            <span className="ml-2 text-lg font-normal text-[#a1a1aa]">to start</span>
+          </p>
+          <p className="mt-3 max-w-[34ch] text-base leading-relaxed text-[#a1a1aa]">
+            The full studio, with export credits included on first launch. Try every feature before you pay.
           </p>
 
-          <Tabs defaultValue="monthly" className="mt-10">
-
-            {/* Segmented Control */}
-            <div className="flex justify-center">
-              <TabsList className="rounded-full bg-primary-foreground/20 backdrop-blur-md h-12 p-1">
-                <TabsTrigger
-
-                  value="monthly"
-                  className="rounded-full px-6 py-3 text-background/90 hover:text-background data-[state=active]:bg-background data-[state=active]:text-foreground"
-                >
-                  Monthly
-                </TabsTrigger>
-
-                <TabsTrigger
-                  value="annual"
-                  className="rounded-full px-6 py-3 text-background/90 hover:text-background data-[state=active]:bg-background data-[state=active]:text-foreground"
-                >
-                  Annual
-                </TabsTrigger>
-
-                <TabsTrigger
-                  value="byok"
-                  className="rounded-full px-6 py-3 text-background/90 hover:text-background data-[state=active]:bg-background data-[state=active]:text-foreground"
-                >
-                  Lifetime
-                </TabsTrigger>
-              </TabsList>
-            </div>
-
-            {/* Monthly */}
-            <TabsContent value="monthly" className="mt-10 text-center">
-              <div>
-                <span className="text-5xl md:text-6xl font-semibold tracking-tight">
-                  $4.99
-                </span>
-                <span className="text-xl font-medium md:text-2xl text-primary-foreground/80">
-                  /month
-                </span>
-                <div>
-                  <span className="text-base text-primary-foreground/70">
-                    Unlimited exports on iPhone and Mac
-                  </span>
-                </div>
-              </div>
-            </TabsContent>
-
-            {/* Annual */}
-            <TabsContent value="annual" className="mt-10 text-center">
-              <div>
-                <span className="text-5xl md:text-6xl font-semibold tracking-tight">
-                  $29.99
-                </span>
-                <span className="text-xl font-medium md:text-2xl text-primary-foreground/80">
-                  /year
-                </span>
-              </div>
-               <div>
-                <span className="text-2xl md:text-4xl font-semibold tracking-tight">
-                 ~ $2.49
-                </span>
-                <span className="text-lg font-medium md:text-xl text-primary-foreground/80">
-                  /month
-                </span>
-                <div>
-                  <span className="text-base text-primary-foreground/70">
-                    Best value — 2 months free vs monthly
-                  </span>
-                </div>
-              </div>
-            </TabsContent>
-
-            <TabsContent value="byok" className="mt-10 text-center">
-              <div>
-                <span className="text-5xl md:text-6xl font-semibold tracking-tight">
-                  $49.99
-                </span>
-                <p className="text-xl md:text-2xl text-primary-foreground/80">
-                 Pay once. Use forever on iPhone and Mac.
-                </p>
-                <div>
-                  <span className="text-base text-primary-foreground/70">
-                    All future updates included
-                  </span>
-                </div>
-              </div>
-            </TabsContent>
-
-          </Tabs>
-
-          {/* Buttons */}
-          <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
-            {/* <Link href='#' className="w-full sm:w-auto px-10 py-3 rounded-full bg-background text-foreground font-medium hover:opacity-90 transition">
-             Download on AppStore
-            </Link> */}
-
-            <Link     href={`https://apps.apple.com/app/protato/id${iosAppId}`} className="w-full sm:w-auto px-10 py-2.5 rounded-full bg-primary-foreground/20 backdrop-blur-md text-primary-foreground font-medium hover:bg-primary-foreground/30 transition">
-               Download iOS app
-            </Link>
-            <Link   href={`https://apps.apple.com/app/protato/id${macAppId}`} className="w-full sm:w-auto px-10 py-2.5 rounded-full bg-primary-foreground/20 backdrop-blur-md text-primary-foreground font-medium hover:bg-primary-foreground/30 transition">
-               Download macOS app
-            </Link>
+          <div className="mt-7 flex flex-wrap gap-2" aria-label="Export formats">
+            {["PNG", "JPEG", "MP4"].map((f) => (
+              <span key={f} className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-xs font-medium tracking-wide text-[#d4d4d8]">
+                {f}
+              </span>
+            ))}
           </div>
 
+          <ul className="mt-8 space-y-3 border-t border-white/8 pt-8 text-sm text-[#d4d4d8]">
+            {["All devices, lighting, text and motion tools", "PNG, JPEG and MP4 export", "Mac, iPhone and iPad"].map((t) => (
+              <li key={t} className="flex gap-3">
+                <Check />
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <p className="text-foreground/80 px-4">Prices are in USD excluding VAT and can vary across different countries and regions.</p>
-      </section>
-    </div>
+        <div className="relative flex flex-col overflow-hidden rounded-3xl border border-[#8b5cf6]/40 bg-gradient-to-b from-[#1a1330] to-[#0d0e10] p-8 md:p-10">
+          <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#7c3aed]/25 blur-[90px]" aria-hidden="true" />
+          <div className="relative flex items-center justify-between">
+            <h3 className="text-sm font-medium uppercase tracking-[0.14em] text-[#c4b5fd]">Protato Pro</h3>
+            <span className="rounded-full bg-[#8b5cf6]/20 px-3 py-1 text-xs font-medium text-[#c4b5fd]">Unlimited exports</span>
+          </div>
+          <Tabs defaultValue="annual" className="relative mt-6">
+            <TabsList className="h-auto gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1">
+              {plans.map((plan) => (
+                <TabsTrigger
+                  key={plan.value}
+                  value={plan.value}
+                  className="rounded-full bg-transparent px-4 py-1.5 text-sm text-[#a1a1aa] shadow-none data-[state=active]:bg-white data-[state=active]:text-[#08090a]"
+                >
+                  {plan.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+            {plans.map((plan) => (
+              <TabsContent key={plan.value} value={plan.value} className="mt-8">
+                <p className="text-5xl font-medium tracking-[-0.03em]">
+                  {plan.price}
+                  <span className="ml-2 text-lg font-normal text-[#a1a1aa]">{plan.period}</span>
+                </p>
+                <p className="mt-3 text-base text-[#a1a1aa]">{plan.note}</p>
+              </TabsContent>
+            ))}
+          </Tabs>
+          <ul className="relative mt-8 space-y-3 border-t border-white/10 pt-8 text-sm text-[#e4e4e7]">
+            {["Everything in Free", "No export limit", "Works across iPhone and Mac with the same Apple ID"].map((t) => (
+              <li key={t} className="flex gap-3">
+                <Check accent />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
 
+      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a
+          href={macUrl}
+          className="rounded-full bg-[#f4f4f5] px-5 py-2.5 text-sm font-medium text-[#08090a]"
+        >
+          Download for Mac
+        </a>
+        <a href={iosUrl} className="text-sm text-[#a1a1aa] hover:text-[#f4f4f5]">
+          Download for iPhone
+        </a>
+      </div>
+      <p className="mt-6 max-w-[46ch] text-sm text-[#71717a]">
+        Prices are in USD, excluding VAT, and can vary by country. Subscriptions renew until canceled in your App Store settings.
+      </p>
+    </section>
+  )
+}
+
+function Check({ accent = false }: { accent?: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      className={`mt-0.5 h-4 w-4 shrink-0 ${accent ? "text-[#a78bfa]" : "text-[#71717a]"}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m3 8.5 3.2 3.2L13 4.8" />
+    </svg>
   )
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import Script from "next/script";
@@ -12,6 +12,13 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-serif-display",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
@@ -19,9 +26,9 @@ const geistMono = Geist_Mono({
 
 
 const siteConfig = {
-  name: 'Protato — Mockup & Design Tool for iOS and macOS',
+  name: 'Protato — 3D motion studio for app launches on Mac and iPhone',
   description:
-    'Create clean, high-quality mockups in seconds. A local-first design tool built for speed, simplicity, and control.',
+    'Put your app on a real 3D iPhone, iPad or Mac. Add type, lighting and motion on a timeline, then export App Store screenshots, promo videos and social clips.',
   url: 'https://protato.app',
   ogImage: 'https://protato.app/opengraph.webp',
 };
@@ -34,15 +41,14 @@ const metadata: Metadata = {
   description: siteConfig.description,
   keywords: [
     'Protato',
-    'mockup tool',
-    'design mockups',
-    'iOS mockup app',
-    'macOS design tool',
+    'motion studio',
     'device mockups',
-    'app preview generator',
-    'local-first design tool',
-    'mockup creator',
-    'UI presentation tool',
+    'iPhone mockup',
+    'iPad mockup',
+    'Mac mockup',
+    'app launch graphics',
+    'product animation',
+    'PNG JPEG MP4 export',
   ],
   openGraph: {
     type: 'website',
@@ -107,7 +113,7 @@ export default function RootLayout({
         </Script>
       
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased`}
       >
         <Script
           type="application/ld+json"
@@ -117,11 +123,11 @@ export default function RootLayout({
               "@type": "WebSite",
               "url": "https://protato.app",
               "name": siteConfig.name,
-              "alternateName": "Protato 3D Mockup",
+              "alternateName": "Protato",
               "description": siteConfig.description,
               "publisher": {
                 "@type": "Organization",
-                "name": "Protato 3D Mockup",
+                "name": "Protato",
                 "url": "https://protato.app",
                 "logo": {
                   "@type": "ImageObject",
@@ -135,8 +141,8 @@ export default function RootLayout({
         />
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
-          forcedTheme="light"
+          defaultTheme="dark"
+          forcedTheme="dark"
           enableSystem={false}
           enableColorScheme={true}
         >
