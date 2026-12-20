@@ -1,0 +1,43 @@
+Protato Blog Guidelines (MDX / Next.js)
+
+1. Purpose
+Capture solution-aware and comparison intent for app makers and marketers. Guides own step-by-step product tasks; the blog owns framing, lists, comparisons, and workflow strategy.
+
+2. Voice
+See project root VOICE.md. Practical peer; outcome-first; no hype; verify features against protato-product-spec.txt.
+
+3. Frontmatter (required)
+title: string — primary keyword in title, under ~65 chars when possible
+publishedAt: "YYYY-MM-DD"
+summary: 150–160 characters for meta description
+keywords: [ primary, secondary..., category ]
+image: hero URL (Cloudinary or site CDN) — required unless previewUrl is set
+previewUrl: optional external URL for blog index OG card (run npm run blog:previews; see protato-blog-reference-media)
+
+4. Body structure (default)
+- H1 matches title
+- Intro: keyword in first paragraph; state who this is for and the outcome
+- 4–6 H2 sections; at least two H2s include semantic variants of the keyword
+- Use markdown images with descriptive alt text (workflow context, not "image1")
+- Optional comparison table for comparison/listicle formats
+- Close with soft CTA + App Store link(s)
+- Protato named naturally from section 2 onward unless the format requires earlier mention
+
+5. Internal linking
+Link to relevant /guides/... when the reader needs steps. Link to one related blog post when possible.
+
+6. SEO hygiene
+- One primary keyword per post; 3–5 secondary in keywords array and body
+- No keyword stuffing; no duplicate primary keyword across new posts (check app/blog/markdown/)
+- Run claude-blog /blog cannibalization on app/blog/markdown before publishing new primaries
+
+7. Images
+- Prefer real exports and UI from protato-macos-guide-screenshots or seo-blog-assets (jpeg-960 for inline)
+- images.txt / images2.txt for stock workflow art when no capture exists yet
+
+8. Publish path
+Save to: app/blog/markdown/<slug-from-title>.mdx
+Validate: node app/blog/frontmatter-check.js (when wired) before commit
+
+9. Ideation
+For automated topic pick: app/blog/prompt.md pipeline + marketing/blog-pipeline/queue.json

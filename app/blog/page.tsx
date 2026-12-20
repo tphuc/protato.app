@@ -1,9 +1,10 @@
 // app/blog/page.tsx
-import { formatDate, getBlogPosts, Metadata } from '@/lib/blog';
+import { getBlogPosts } from '@/lib/blog';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { POSTS_PER_PAGE } from '@/app/const';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { BlogPostCard } from '@/components/blog-post-card';
 
 export const metadata = {
 	title: 'Blog',
@@ -76,55 +77,9 @@ export default async function Page({
 			<h1 className="text-center text-3xl font-semibold py-10">Protato Blogs</h1>
 
 			<div className="grid grid-cols-1 gap-4 md:grid-cols-1 xl:grid-cols-2">
-				{paginatedBlogs.map((post: any) => {
-					let postMetadata: Metadata = post.metadata;
-					let colors = postMetadata?.colors?.split?.(',') || [];
-
-					return (
-						<Link
-							key={post.slug}
-							className={`relative flex flex-col  rounded-3xl overflow-hidden`}
-							href={`/blog/${post.slug}`}
-						>
-							<div
-								className="absolute inset-0 z-10 h-full w-full rounded-3xl pointer-events-none"
-								style={{
-									boxShadow: "inset 0 0 0 1px rgba(150,150,150,0.2)",
-								}}
-							/>
-							<div
-								className={cn(
-									'relative flex flex-col w-full bg-secondary overflow-hidden h-full'
-								)}
-							>
-
-
-
-								<div className='w-full bg-secondary aspect-video'>
-									{post.metadata.image ? (
-										<img
-											alt={post.metadata.title}
-											src={post.metadata.image}
-											className="aspect-video  w-full"
-											style={{ objectFit: 'cover' }}
-										/>
-									) : null}
-								</div>
-								<div className='p-4 '>
-									<h2 className="flex flex-col text-xl font-semibold tracking-tight text-left text-secondary-foreground">
-										{post.metadata.title}
-									</h2>
-									<p className="w-full text-sm text-left text-muted-foreground tabular-nums">
-										{formatDate(post.metadata.publishedAt, false)}
-									</p>
-									<p className="line-clamp-2 text-muted-foreground">
-										{post.metadata.summary}
-									</p>
-								</div>
-							</div>
-						</Link>
-					);
-				})}
+				{paginatedBlogs.map((post) => (
+					<BlogPostCard key={post.slug} slug={post.slug} metadata={post.metadata} />
+				))}
 			</div>
 
 			{/* Pagination Controls */}

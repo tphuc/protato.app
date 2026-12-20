@@ -7,7 +7,10 @@ export type Metadata = {
 	publishedAt: string;
 	summary: string;
 	colors?: string;
+	/** Protato-owned hero (Cloudinary / CDN). Preferred for index cards. */
 	image?: string;
+	/** External URL: index uses cached OG preview when `image` is omitted. */
+	previewUrl?: string;
 	keywords: any; // now properly typed as array
 	related?: any;
 };

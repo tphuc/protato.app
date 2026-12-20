@@ -38,6 +38,11 @@ function validateFrontmatter(dir) {
         hasError = true;
       }
 
+      if (!metadata.image && !metadata.previewUrl) {
+        console.error(`⚠️  Set "image" or "previewUrl" in ${file}`);
+        hasError = true;
+      }
+
     } catch (err) {
       console.error(`❌ Invalid YAML in ${file}:`, err.message);
       hasError = true;
