@@ -3,6 +3,7 @@ import { PhoneCarousel } from "./phone-carousel";
 import Guides from "./guides";
 import PricingCard from "./pricing";
 import Footer2 from "./footer";
+import Backlinks from "./backlinks";
 import { StudioTour } from "./studio-tour";
 import { FaqSection } from "@/components/faq";
 import { iosAppId, macAppId } from "../config";
@@ -415,6 +416,7 @@ export default function Home() {
           </div>
         </section>
       </main>
+      <Backlinks />
       <Footer2 />
     </div>
   );
