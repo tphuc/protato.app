@@ -137,7 +137,7 @@ export default function Backlinks() {
 
 <a href="https://saasfame.com/item/protato-3d-mockup" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground">Listed on saasfame.com</a>
 
-<a href="https://openhunts.com/projects/protato-3d-mockup" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground">Listed on openhunts.com</a>
+<a href="https://openhunts.com" target="_blank" rel="noopener" data-badge="openhunts.com"><img src="https://cdn.openhunts.com/badges/club.webp" alt="OpenHunts Club Member" width={130} height={28} /></a>
 
     </div>
   );
