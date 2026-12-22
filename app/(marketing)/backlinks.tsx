@@ -123,6 +123,24 @@ export default function Backlinks() {
 
       
 
+    <a href="https://uneed.best/tool/protato-3d-mockup" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground">Listed on uneed.best</a>
+
+<a href="https://fazier.com/launches/protato-3d-mockup" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground">Listed on fazier.com</a>
+
+<a href="https://microlaunch.net" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground">Listed on microlaunch.net</a>
+
+<a href="https://tinylaunch.com" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground">Listed on tinylaunch.com</a>
+
+<a href="https://launchigniter.com/product/protato-3d-mockup" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground">Listed on launchigniter.com</a>
+
+<a href="https://peerpush.net" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground">Listed on peerpush.net</a>
+
+<a href="https://toolfame.com/item/protato-3d-mockup" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground">Listed on toolfame.com</a>
+
+<a href="https://saasfame.com/item/protato-3d-mockup" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground">Listed on saasfame.com</a>
+
+<a href="https://openhunts.com/projects/protato-3d-mockup" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground">Listed on openhunts.com</a>
+
     </div>
   );
 }
