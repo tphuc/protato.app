@@ -139,11 +139,17 @@ export default function Backlinks() {
 
 <a href="https://openhunts.com" target="_blank" rel="noopener" data-badge="openhunts.com"><img src="https://cdn.openhunts.com/badges/club.webp" alt="OpenHunts Club Member" width={130} height={28} /></a>
 
-    <a href="https://thesaasdir.com/product/protato-3d-mockup?ref=badge" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground">Listed on thesaasdir.com</a>
+    <a href="https://thesaasdir.com/product/protato?ref=badge" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground">Listed on thesaasdir.com</a>
 
-<a href="https://neeed.directory/products/protato-3d-mockup" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground">Listed on neeed.directory</a>
+<a href="https://neeed.directory/products/protato" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground">Listed on neeed.directory</a>
 
 <a href="https://dododirectory.com/item/protato-3d-mockup" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground">Listed on dododirectory.com</a>
+
+    <a href="https://hypestar.org/?utm_source=supporter_badge&utm_medium=referral&utm_campaign=hype_star_badge" target="_blank" rel="noopener nofollow" className="hypestar-badge hypestar-badge--auto" data-hypestar-theme="auto" data-badge="hypestar.org"><img className="hypestar-badge__image" src="https://hypestar.org/badges/support-hype-star-auto-v2.svg" alt="Verified" width="140" height="24" loading="lazy" /></a>
+
+<a href="https://saaslineup.com/product/protato-3d-mockup?ref=badge" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground">Listed on saaslineup.com</a>
+
+<a href="https://sumodir.com" target="_blank" rel="dofollow" data-badge="sumodir.com"><img src="https://sumodir.com/badge.png" alt="Featured on SumoDir" style={{ height: 32, width: "auto" }} /></a>
 
     </div>
   );
