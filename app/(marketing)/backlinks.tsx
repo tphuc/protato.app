@@ -167,6 +167,10 @@ export default function Backlinks() {
 
 <a href="https://firsto.co/projects/protato-3d-mockup" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground">Listed on firsto.co</a>
 
+    <a href="https://macbase.app/apps/protato" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground">Listed on macbase.app</a>
+
+<a href="https://www.appgeolist.com/app/protato.html" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground">Listed on appgeolist.com</a>
+
     </div>
   );
 }
